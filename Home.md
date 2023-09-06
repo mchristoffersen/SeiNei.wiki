@@ -8,7 +8,7 @@ SeiNei takes as input raw broadband seismometer data (ADC counts) and returns an
 ### Data download
 SeiNei requires as input raw broadband seismometer data (ADC counts) in the [SAC format](http://www.adc1.iris.edu/files/sac-manual/manual/file_format.html) and a specification of the instrument response of each seismometer used in the [Station XML format](https://docs.fdsn.org/_/downloads/stationxml/en/latest/pdf/). SeiNei does not attempt to be a seismic data download tool as there are more mature tools available to perform that task. We recommend [PySEP](https://github.com/adjtomo/pysep) for data discovery/download and include in the SeiNei repository [example configuration files for use with PySEP](link.goes.here). This is an example use of PySEP at the command line with one of the configuration file examples supplied in SeiNei:
 
-`pysep -c config_file_name.yaml`
+`pysep -c fuego2009_pysep_config.yaml -E fuego2009_events.txt`
 
 PySEP will create a directory named directory_name in the directory where it was run. Inside of the directory will be a file named `inv.xml`, this is the StationXML specification of instrument responses, and a directory named `SAC` that contains SAC files of the data to be analyzed.
 

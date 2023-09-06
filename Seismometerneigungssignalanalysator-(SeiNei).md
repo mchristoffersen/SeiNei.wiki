@@ -19,3 +19,4 @@ SeiNei can be used at the command line or as a Python library. Use at the comman
 SeiNei generates one SAC output file corresponding to each of the input files that records the estimated tilt. By default these will be placed in the same directory as each corresponding SAC input file, but this behavior can be overridden with the `-o` or `--output` flags.
 
 ### Visualization
+SeiNei comes with some convenience routines to visualize the resulting tilt estimates. 

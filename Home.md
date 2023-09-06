@@ -10,7 +10,7 @@ SeiNei requires as input raw broadband seismometer data (ADC counts) in the [SAC
 
 `pysep -c fuego2009_pysep_config.yaml -E fuego2009_events.txt`
 
-PySEP will create a directory named directory_name in the directory where it was run. Inside of the directory will be a file named `inv.xml`, this is the StationXML specification of instrument responses, and a directory named `SAC` that contains SAC files of the data to be analyzed.
+PySEP will create a subdirectory with the files corresponding to each event in the directory where it was run. Inside of each subdirectory will be a file named `inv.xml`, this is the StationXML specification of instrument responses, and a directory named `SAC` that contains SAC files of the data to be analyzed.
 
 ### Tilt estimation
 SeiNei can be used at the command line or as a Python library. Use at the command line is described below, see the [API documentation](link/goes/here) for more information about use as a Python library. Continuing the example from the data download section, SeiNei needs to be pointed to the StationXML file and the SAC files:

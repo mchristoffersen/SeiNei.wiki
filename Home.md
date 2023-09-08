@@ -13,7 +13,7 @@ SeiNei requires as input raw broadband seismometer data (ADC counts) in the [SAC
 
 `pysep -c santiaguito2012.yaml`
 
-PySEP will create a subdirectory with the files corresponding to each event in `fuego2009_events.txt`. Inside of each subdirectory will be a file named `inv.xml`, the StationXML specification of instrument responses, and a directory named `SAC` that contains SAC files with the data to be analyzed.
+PySEP will create a directory with the files corresponding to the event. Inside of the directory will be a file named `inv.xml`, the StationXML specification of instrument responses, and a directory named `SAC` that contains SAC files with the data to be analyzed.
 
 ### Tilt estimation
 Once appropriate data files and station response information is acquired, SeiNei can be used to estimate ground tilt. Continuing the example from the data download section, SeiNei needs to be pointed to the StationXML file and the SAC files (see the [full command line interface specification](#full-command-line-interface-specification)) for more information:

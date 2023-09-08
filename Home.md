@@ -33,7 +33,7 @@ SeiNei comes with a minimal plotting tool (seineiplot), meant to quickly generat
 ### Full Command Line Interface Specification
 #### seinei
 ```
-usage: seinei.py [-h] [-o OUTPUT] [-lpp LOW_PASS_PERIOD] [-hpp HIGH_PASS_PERIOD] [-g GRAVITY] [-v] inventory sac [sac ...]
+usage: seinei [-h] [-o OUTPUT] [-pbl PASSBAND_LONG_PERIOD] [-pbs PASSBAND_SHORT_PERIOD] [-g GRAVITY] [-v] inventory sac [sac ...]
 
 Calculate long-period tilt from broadband seismometer data. Input data can come from local SAC files or via IRIS download.
 
@@ -45,10 +45,10 @@ options:
   -h, --help            show this help message and exit
   -o OUTPUT, --output OUTPUT
                         Directory to save output files (default=same as SAC files)
-  -lpp LOW_PASS_PERIOD, --low_pass_period LOW_PASS_PERIOD
-                        Corner period for low-pass filter in s (default=auto-set)
-  -hpp HIGH_PASS_PERIOD, --high_pass_period HIGH_PASS_PERIOD
-                        Corner period for high-pass filter in s (default=auto-set)
+  -pbl PASSBAND_LONG_PERIOD, --passband_long_period PASSBAND_LONG_PERIOD
+                        Long-period edge of passband (default=auto-set)
+  -pbs PASSBAND_SHORT_PERIOD, --passband_short_period PASSBAND_SHORT_PERIOD
+                        Short-period edge of passband (default=auto-set)
   -g GRAVITY, --gravity GRAVITY
                         Gravitaitonal acceleration in m/s^2 (default=9.81)
   -v, --verbose         Enable verbose output

@@ -20,12 +20,15 @@ Once appropriate data files and station response information are downloaded, Sei
 
 `seinei ./2012-01-08T053458_GUATEMALA/inv.xml ./2012-01-08T053458_GUATEMALA/SAC/2012*HH?.sac`
 
-SeiNei generates one SAC output file corresponding to each of the input files, containing the estimated ground tilt in radians. By default these will be placed in the same directory as each corresponding SAC input file, but this behavior can be overridden with the `-o` or `--output` flags.
+SeiNei generates one SAC output file corresponding to each of the input files, containing the estimated ground tilt in radians. Each file is named by prepending "tilt_" to the input file name. By default the output files will be placed in the same directory as each corresponding SAC input file, but this behavior can be overridden with the `-o` or `--output` flags.
 
-SeiNei band-pass filters all input data before tilt estimation. If a passband is not specified SeiNei will guess an appropriate one per SAC file based on the instrument response and the length of the timeseries being analyzed. The verbose output of SeiNei (-v or --verbose) will print the passband used for each file.
+SeiNei bandpass filters all input data before tilt estimation. If a passband is not specified SeiNei will guess an appropriate one for each SAC file based on the instrument response and the length of the timeseries being analyzed. The verbose output of SeiNei (-v or --verbose) will print the passband used for each file.
 
 ### Visualization
-SeiNei comes with a minimal plotting tool, meant to quickly generate figures from SAC files for preliminary inspection.
+SeiNei comes with a minimal plotting tool (seineiplot), meant to quickly generate figures from SAC files for preliminary inspection.
+
+
+`seineiplot ./2012-01-08T053458_GUATEMALA/SAC/tilt*.sac`
 
 ### Full Command Line Interface Specification
 #### seinei

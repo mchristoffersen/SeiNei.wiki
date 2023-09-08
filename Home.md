@@ -11,14 +11,14 @@ SeiNei is on PyPi and can be installed with `pip`:
 ### Data download
 SeiNei requires as input raw broadband seismometer data (ADC counts) in the [SAC format](http://www.adc1.iris.edu/files/sac-manual/manual/file_format.html) and a specification of the instrument response of each seismometer used in the [Station XML format](https://docs.fdsn.org/_/downloads/stationxml/en/latest/pdf/). SeiNei does not attempt to be a seismic data download tool as there are more mature tools available to perform that task. We recommend [PySEP](https://github.com/adjtomo/pysep) for data discovery/download and include in the SeiNei repository [example configuration files for use with PySEP](https://github.com/mchristoffersen/SeiNei/tree/main/examples). This is an example use of PySEP at the command line with one of the configuration file and event file examples supplied in SeiNei:
 
-`pysep -c fuego2009_pysep_config.yaml -E fuego2009_events.txt`
+`pysep -c santiaguito2012.yaml`
 
 PySEP will create a subdirectory with the files corresponding to each event in `fuego2009_events.txt`. Inside of each subdirectory will be a file named `inv.xml`, the StationXML specification of instrument responses, and a directory named `SAC` that contains SAC files with the data to be analyzed.
 
 ### Tilt estimation
 Once appropriate data files and station response information is acquired, SeiNei can be used to estimate ground tilt. Continuing the example from the data download section, SeiNei needs to be pointed to the StationXML file and the SAC files (see the [full command line interface specification](#full-command-line-interface-specification)) for more information:
 
-`seinei -i directory_name/inv.xml directory_name/SAC/*.sac`
+`seinei ./2012-01-08T053458_GUATEMALA/inv.xml ./2012-01-08T053458_GUATEMALA/SAC/2012*HH?.sac`
 
 SeiNei generates one SAC output file corresponding to each of the input files that records the estimated tilt. By default these will be placed in the same directory as each corresponding SAC input file, but this behavior can be overridden with the `-o` or `--output` flags.
 
@@ -28,27 +28,25 @@ SeiNei comes with a minimal plotting tool, meant to quickly generate figures fro
 ### Full Command Line Interface Specification
 #### seinei
 ```
-usage: seinei [-h] [-lpp LOW_PASS_PERIOD] [-hpp HIGH_PASS_PERIOD] [-g GRAVITY]
-              inventory sac [sac ...]
+usage: seinei.py [-h] [-o OUTPUT] [-lpp LOW_PASS_PERIOD] [-hpp HIGH_PASS_PERIOD] [-g GRAVITY] [-v] inventory sac [sac ...]
 
-Calculate long-period tilt from broadband seismometer data. Input data can
-come from local SAC files or via IRIS download.
+Calculate long-period tilt from broadband seismometer data. Input data can come from local SAC files or via IRIS download.
 
 positional arguments:
-  inventory             StationXML inventory file with station response
-                        information
+  inventory             StationXML inventory file with station response information
   sac                   SAC data file(s) with seismometer data in ADC counts
 
 options:
   -h, --help            show this help message and exit
+  -o OUTPUT, --output OUTPUT
+                        Directory to save output files (default=same as SAC files)
   -lpp LOW_PASS_PERIOD, --low_pass_period LOW_PASS_PERIOD
-                        Corner period for low-pass filter in s (default=auto-
-                        set)
+                        Corner period for low-pass filter in s (default=auto-set)
   -hpp HIGH_PASS_PERIOD, --high_pass_period HIGH_PASS_PERIOD
-                        Corner period for high-pass filter in s (default=auto-
-                        set)
+                        Corner period for high-pass filter in s (default=auto-set)
   -g GRAVITY, --gravity GRAVITY
                         Gravitaitonal acceleration in m/s^2 (default=9.81)
+  -v, --verbose         Enable verbose output
 ```
 #### seineiplot
 ```
